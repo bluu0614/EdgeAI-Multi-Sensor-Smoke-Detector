@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TI Smoke Detector - Graphs</title>
+
+    <link rel="stylesheet" href="/assets/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Hammer.js: touch gesture support -->
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+
+    <!-- Chart.js Zoom Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.2.0/dist/chartjs-plugin-zoom.min.js"></script>
+    <!-- Authentication and Graphs JavaScript -->
+    <script src="/assets/auth.js" defer></script>
+    <script src="/assets/graphs.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <h1>TI Smoke Detector</h1>
+
+        <nav class="navigation">
+
+            <a href="/dashboard">Dashboard</a>
+            <a href="/graphs">Graphs</a>
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button">
+                Log Out
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Graphs -->
+    <main>
+
+        <h2>Sensor Graphs</h2>
+
+        <div class="graph-container">
+
+            <!-- Sensor selection -->
+            <div class="graph-controls">
+
+                <label for="readingSelect">
+                    Select a reading:
+                </label>
+
+                <select id="readingSelect">
+
+                    <option value="smoke">Smoke</option>
+                    <option value="temperature">Temperature</option>
+                    <option value="humidity">Humidity</option>
+                    <option value="co">CO</option>
+                    <option value="battery">Battery</option>
+                    <option value="batt_temp">Battery Temperature</option>
+                    <option value="batt_volt">Battery Voltage</option>
+                    <option value="batt_curr">Battery Current</option>
+                    <option value="alarm">Alarm</option>
+                    <option value="USB_conn">USB Connection</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Date filtering -->
+            <section class="date-filter">
+
+                <h3>Filter Readings by Date</h3>
+
+                <div class="date-filter-fields">
+
+                    <div class="date-field">
+
+                    <label for="startDateTime">
+                      Start Date & Time:
+                    </label>
+                    
+                    <input
+                      type="datetime-local"
+                      id="startDateTime"
+                      step="60">
+                    </div>
+
+                    <div class="date-field">
+
+                    <label for="endDateTime">
+                      End Date & Time:
+                    </label>
+                    <input
+                      type="datetime-local"
+                      id="endDateTime"
+                      step="60">
+                    </div>
+
+                </div>
+
+                <div class="date-filter-buttons">
+
+                    <button type="button" id="applyDateFilter">
+                        Apply Filter
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clearDateFilter"
+                        class="secondary-button">
+                        Clear Filter
+                    </button>
+
+                </div>
+
+            </section>
+
+            
+            <!-- Graph zoom controls -->
+            <section class="zoom-controls">
+
+            <h3>Graph Zoom</h3>
+
+            <div class="zoom-buttons">
+
+            <button type="button" id="zoomIn">
+              Zoom In (+)
+              </button>
+
+              <button type="button" id="zoomOut">
+              Zoom Out (-)
+              </button>
+
+              <button
+              type="button"
+              id="resetZoom"
+              class="secondary-button">
+              Reset Zoom
+              </button>
+
+    </div>
+
+    <p class="zoom-hint">
+        Hold CTRL and scroll to zoom.
+        Hold SHIFT and drag to select an area.
+        Hold ALT and drag to pan.
+        On touchscreens, pinch to zoom.
+    </p>
+
+</section>
+
+
+            <!-- CSV export -->
+            <button id="downloadCSV">
+                Download Data (.csv)
+            </button>
+
+
+            <!-- Graph status -->
+            <p id="status">
+                Loading readings...
+            </p>
+
+
+            <!-- Graph -->
+            <div class="graph-area">
+
+                <canvas id="readingChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            2026 Texas A&M Capstone.
+            TI: EdgeAI Multi-Sensor Smoke Detector
+        </p>
+
+        <p id="lastUpdated" class="last-updated">
+            Last received update: Loading...
+        </p>
+
+    </footer>
+
+</body>
+</html>
