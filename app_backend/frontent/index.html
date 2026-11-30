@@ -1,27 +1,201 @@
+
 <!DOCTYPE html>
-<html lang = "en">
+<html lang="en">
+
 <head>
-<link rel = "stylesheet" href = "style.css" type = "text/css">
-    <title>Smoke Detector</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/assets/style.css">
+
+    <title>TI Smoke Detector - Login</title>
+    <script src="/assets/index.js" defer></script>
+    <script src="/assets/auth.js" defer></script>
 </head>
-  <meta charset = "UTF-8">
-  <meta name ="viewport">
+
 <body>
-    <header class = "title">
-      <h1>Smoke Detector</h1>
-    </header>
 
-    <p class = "value">Smoke: <span id="smoke">Loading...</span></p>
-    <p class = "value">Temperature: <span id="temperature">Loading...</span></p>
-    <p class = "value">CO: <span id = "co">Loading...</span></p>
-    <p class = "value">Humidity: <span id="humidity">Loading...</span></p>
-    <p class = "value">Battery: <span id="battery">Loading...</span></p>
-    <p class = "value">Alarm: <span id="alarm">Loading...</span></p>
-    <p class = "value">AI Confidence: <span id="confidence">Loading...</span></p>
+    <!-- Header -->
+    <header class="site-header">
 
-    <script src="script.js"></script>
-    <footer>
-      <p> 2026 Texas A&M Capstone. TI: EdgeAI Multi-Sensor Smoke Detector </p>
+    <div class="header-title">
+        <h1>TI Smoke Detector</h1>
+    </div>
+
+    <button
+        type="button"
+        id="logoutButton"
+        class="logout-button"
+        hidden>
+        Log Out
+    </button>
+
+</header>
+
+    <!-- Authentication page -->
+    <main class="auth-main">
+
+        <section class="auth-layout">
+
+            <!-- Project introduction -->
+            <div class="auth-intro">
+
+                <h2>TI EdgeAI Multi-Sensor Smoke Detector</h2>
+
+                <p>
+                    An intelligent smoke and carbon monoxide detection
+                    system designed for real-time monitoring, local
+                    Edge AI processing, and connected device notifications.
+                </p>
+
+                <p>
+                    Sign in to access your detector's sensor readings,
+                    monitoring dashboard, and historical graphs.
+                </p>
+
+            </div>
+
+            <!-- Login and registration forms -->
+            <section class="auth-card">
+
+                <div class="auth-tabs">
+
+                    <button
+                        type="button"
+                        id="showLogin"
+                        class="active"
+                        aria-pressed="true">
+                        Log In
+                    </button>
+
+                    <button
+                        type="button"
+                        id="showRegister"
+                        aria-pressed="false">
+                        Sign Up
+                    </button>
+
+                </div>
+
+                <!-- Login form -->
+                <form
+                  id="loginForm"
+                  class="auth-form"
+                  method="POST"
+                  action="/api/auth/login">
+
+                    <h2>Welcome Back</h2>
+
+                    <label for="loginEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        autocomplete="email"
+                        maxlength="254"
+                        required>
+
+                    <label for="loginPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        autocomplete="current-password"
+                        maxlength="128"
+                        required>
+
+                    <button type="submit" class="auth-submit">
+                        Log In
+                    </button>
+
+                    <p class="auth-switch">
+                        Don't have an account?
+
+                        <button
+                            type="button"
+                            id="switchToRegister">
+                            Sign Up
+                        </button>
+                    </p>
+
+                </form>
+
+                <!-- Registration form -->
+                <form
+                  id="registerForm"
+                  class="auth-form"
+                  method="POST"
+                  action="/api/auth/register"
+                  hidden>
+
+                    <h2>Create an Account</h2>
+
+                    <label for="registerEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        name="email"
+                        autocomplete="email"
+                        maxlength="254"
+                        required>
+
+                    <label for="registerPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        name="password"
+                        autocomplete="new-password"
+                        minlength="12"
+                        maxlength="128"
+                        required>
+
+                    <p class="password-hint">
+                        Password must be at least 12 characters.
+                    </p>
+
+                    <button type="submit" class="auth-submit">
+                        Create Account
+                    </button>
+
+                    <p class="auth-switch">
+                        Already have an account?
+
+                        <button
+                            type="button"
+                            id="switchToLogin">
+                            Log In
+                        </button>
+                    </p>
+
+                </form>
+
+                <!-- Login/registration feedback -->
+                <p
+                    id="authMessage"
+                    class="auth-message"
+                    role="alert"
+                    aria-live="polite">
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <p>
+            2026 Texas A&M Capstone.
+            TI: EdgeAI Multi-Sensor Smoke Detector
+        </p>
+
     </footer>
+
 </body>
 </html>
