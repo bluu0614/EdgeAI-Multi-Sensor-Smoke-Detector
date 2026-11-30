@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/assets/style.css" type="text/css">
+    <script src="/assets/auth.js" defer></script>
+
+    <title>TI Smoke Detector - Dashboard</title>
+</head>
+
+<body class="dashboard-page">
+
+    <header class="site-header">
+        <h1>TI Smoke Detector</h1>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/dashboard" aria-current="page">Dashboard</a>
+            <a href="/graphs">Graphs</a>
+            <button type="button" id="logoutButton" class="logout-button">
+                Log Out
+            </button>
+        </nav>
+    </header>
+
+    <main class="dashboard-main">
+        <section class="dashboard-heading">
+            <div>
+                <p class="eyebrow">MONITORING OVERVIEW</p>
+                <h2>Sensor Dashboard</h2>
+                <p class="dashboard-description">
+                    Current readings from the Multi-Sensor Smoke Detector.
+                </p>
+            </div>
+            <div class="live-indicator">
+                <span class="live-dot" aria-hidden="true"></span>
+                Live monitoring
+            </div>
+        </section>
+
+        <section class="dashboard-layout" aria-label="Current detector status">
+
+            <!-- Primary status column -->
+            <div class="status-column">
+
+                <article class="classification-card classification-unknown"
+                         id="classificationCard">
+                    <div class="card-topline">
+                        <span class="card-kicker">CURRENT CLASSIFICATION</span>
+                        <span class="classification-mark" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="classification-content">
+                        <h3 id="classification">Loading...</h3>
+                        <p id="classificationDescription">
+                            Waiting for the latest detector reading.
+                        </p>
+                    </div>
+
+                    <div class="classification-bottom">
+                        <span class="classification-label">AI detector assessment</span>
+                        <span class="classification-state" id="classificationState">
+                            Awaiting data
+                        </span>
+                    </div>
+                </article>
+
+                <article class="alarm-card" id="alarmCard">
+                    <div class="alarm-icon" aria-hidden="true">
+                        <span class="alarm-icon-inner"></span>
+                    </div>
+                    <div class="alarm-copy">
+                        <p class="card-kicker">ALARM STATUS</p>
+                        <h3 id="alarm">Loading...</h3>
+                        <p id="alarmDescription">Waiting for alarm status.</p>
+                    </div>
+                    <span class="alarm-state-dot" aria-hidden="true"></span>
+                </article>
+
+            </div>
+
+            <!-- Sensor readings column -->
+            <section class="sensor-column" aria-label="Environmental sensor readings">
+                <div class="sensor-section-heading">
+                    <div>
+                        <p class="eyebrow">ENVIRONMENTAL DATA</p>
+                        <h3>Sensor Readings</h3>
+                    </div>
+                    <span class="sensor-count">4 measurements</span>
+                </div>
+
+                <div class="sensor-grid">
+                    <article class="sensor-card">
+                        <div class="sensor-card-heading">
+                            <span class="sensor-icon smoke-icon" aria-hidden="true">◉</span>
+                            <span>Smoke Ratio</span>
+                        </div>
+                        <p class="sensor-value" id="smoke">Loading...</p>
+                        <p class="sensor-description">IR / blue signal ratio</p>
+                    </article>
+
+                    <article class="sensor-card">
+                        <div class="sensor-card-heading">
+                            <span class="sensor-icon temperature-icon" aria-hidden="true">°</span>
+                            <span>Temperature</span>
+                        </div>
+                        <p class="sensor-value" id="temperature">Loading...</p>
+                        <p class="sensor-description">Ambient temperature</p>
+                    </article>
+
+                    <article class="sensor-card">
+                        <div class="sensor-card-heading">
+                            <span class="sensor-icon co-icon" aria-hidden="true">CO</span>
+                            <span>Carbon Monoxide</span>
+                        </div>
+                        <p class="sensor-value" id="co">Loading...</p>
+                        <p class="sensor-description">Concentration</p>
+                    </article>
+
+                    <article class="sensor-card">
+                        <div class="sensor-card-heading">
+                            <span class="sensor-icon humidity-icon" aria-hidden="true">%</span>
+                            <span>Humidity</span>
+                        </div>
+                        <p class="sensor-value" id="humidity">Loading...</p>
+                        <p class="sensor-description">Relative humidity</p>
+                    </article>
+                </div>
+            </section>
+        </section>
+
+        <!-- Expandable device information -->
+        <details class="device-details">
+            <summary>
+                <span class="device-summary-icon" aria-hidden="true">⌁</span>
+                <span class="device-summary-copy">
+                    <strong>Device Readings</strong>
+                    <small>Battery and power connection information</small>
+                </span>
+                <span class="device-summary-action">View details</span>
+                <span class="device-chevron" aria-hidden="true"></span>
+            </summary>
+
+            <div class="device-readings-grid">
+                <div class="device-reading">
+                    <span class="device-reading-label">Battery charge</span>
+                    <strong id="battery">Loading...</strong>
+                </div>
+                <div class="device-reading">
+                    <span class="device-reading-label">Battery voltage</span>
+                    <strong id="batt_volt">Loading...</strong>
+                </div>
+                <div class="device-reading">
+                    <span class="device-reading-label">Battery current</span>
+                    <strong id="batt_curr">Loading...</strong>
+                </div>
+                <div class="device-reading">
+                    <span class="device-reading-label">Battery temperature</span>
+                    <strong id="batt_temp">Loading...</strong>
+                </div>
+                <div class="device-reading device-reading-usb">
+                    <span class="device-reading-label">USB connection</span>
+                    <strong id="USB_conn">Loading...</strong>
+                </div>
+            </div>
+        </details>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            2026 Texas A&amp;M Capstone.
+            <span>TI: EdgeAI Multi-Sensor Smoke Detector</span>
+        </p>
+        <p id="lastUpdated" class="last-updated">
+            Last received update: Loading...
+        </p>
+    </footer>
+
+    <script src="/assets/dashboard.js"></script>
+
+</body>
+</html>
