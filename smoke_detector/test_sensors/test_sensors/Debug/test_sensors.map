@@ -1,0 +1,882 @@
+******************************************************************************
+            TI ARM Clang Linker PC v5.1.1                      
+******************************************************************************
+>> Linked Tue Nov 24 10:03:41 2026
+
+OUTPUT FILE NAME:   <test_sensors.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00005c6d
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00020000  000072d8  00018d28  R  X
+  SRAM                  20200000   00008000  000004c0  00007b40  RW X
+  BCR_CONFIG            41c00000   000000ff  00000000  000000ff  R   
+  BSL_CONFIG            41c00100   00000080  00000000  00000080  R   
+  DATA                  41d00000   00002000  00000000  00002000  R   
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    00005f98   00005f98    r-x
+  00000000    00000000    000000c0   000000c0    r-- .intvecs
+  000000c0    000000c0    00005ed8   00005ed8    r-x .text
+00005fa0    00005fa0    00001340   00001340    r--
+  00005fa0    00005fa0    00001310   00001310    r-- .rodata
+  000072b0    000072b0    00000030   00000030    r-- .cinit
+20200000    20200000    000003c2   00000000    rw-
+  20200000    20200000    000003b6   00000000    rw- .bss
+  202003b8    202003b8    0000000a   00000000    rw- .data
+20207f00    20207f00    00000100   00000000    rw-
+  20207f00    20207f00    00000100   00000000    rw- .stack
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    000000c0     
+                  00000000    000000c0     startup_mspm0g518x_ticlang.o (.intvecs)
+
+.text      0    000000c0    00005ed8     
+                  000000c0    000010c0     main.o (.text.main)
+                  00001180    00000c24     sensor_graph.o (.text.sensor_graph_poll)
+                  00001da4    00000a7c     libc.a : _printfi.c.obj (.text:__TI_printfi)
+                  00002820    000003bc     sensors.o (.text.sensors_sample)
+                  00002bdc    00000368     sensors.o (.text.optical_measure)
+                  00002f44    000002dc     libc.a : divdf3_fast.c.obj (.text.__divdf3_fast)
+                  00003220    00000234     sensor_graph.o (.text.sensor_graph_command)
+                  00003454    0000020c     libc.a : _printfi.c.obj (.text._pconv_a)
+                  00003660    000001f8     main.o (.text.sample)
+                  00003858    000001e0     libc.a : _printfi.c.obj (.text._pconv_g)
+                  00003a38    000001d8            : muldf3_fast.c.obj (.text.__muldf3_fast)
+                  00003c10    000001d4     board.o (.text.i2c_transfer)
+                  00003de4    000001b8     board.o (.text.board_i2c_recover)
+                  00003f9c    00000192     libclang_rt.builtins.a : adddf3.S.obj (.text)
+                  0000412e    00000002     startup_mspm0g518x_ticlang.o (.text.Default_Handler)
+                  00004130    00000150     sensors.o (.text.hdc_measure)
+                  00004280    00000150     sensors.o (.text.hdc_probe)
+                  000043d0    00000144     libc.a : strtol.c.obj (.text.strtol)
+                  00004514    00000140     board.o (.text.board_wifi_enable)
+                  00004654    00000138     libc.a : _printfi.c.obj (.text.fcvt)
+                  0000478c    00000110     sensor_graph.o (.text.lookup_field)
+                  0000489c    000000fc     libc.a : _printfi.c.obj (.text._pconv_e)
+                  00004998    000000f8     board.o (.text.board_adc_read)
+                  00004a90    000000dc     libc.a : s_scalbn.c.obj (.text.scalbn)
+                  00004b6c    000000a4     sensors.o (.text.co_convert)
+                  00004c10    000000a2     libclang_rt.builtins.a : udivmoddi4.S.obj (.text)
+                  00004cb2    00000002                            : aeabi_div0.c.obj (.text.__aeabi_idiv0)
+                  00004cb4    0000009c     sensors.o (.text.adc_measure)
+                  00004d50    0000009a     libc.a : memcpy16.S.obj (.text:memcpy)
+                  00004dea    00000002     libclang_rt.builtins.a : aeabi_div0.c.obj (.text.__aeabi_ldiv0)
+                  00004dec    0000008c     ti_msp_dl_config.o (.text.SYSCFG_DL_CONSOLE_init)
+                  00004e78    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  00004ef4    00000074     libclang_rt.builtins.a : comparedf2.c.obj (.text.__gedf2)
+                  00004f68    00000068     ti_msp_dl_config.o (.text.SYSCFG_DL_initPower)
+                  00004fd0    00000068     board.o (.text.UC0_IRQHandler)
+                  00005038    00000068     board.o (.text.UC3_IRQHandler)
+                  000050a0    00000068     libclang_rt.builtins.a : comparedf2.c.obj (.text.__ledf2)
+                  00005108    00000066     libc.a : _printfi.c.obj (.text._mcpy)
+                  0000516e    00000002     board.o (.text.board_heartbeat)
+                  00005170    00000064     driverlib.a : dl_unicommi2cc.o (.text.DL_I2CC_fillTXFIFO)
+                  000051d4    00000062     libc.a : memset16.S.obj (.text:memset)
+                  00005236    00000002     --HOLE-- [fill = 0]
+                  00005238    00000060     board.o (.text.board_wifi_put)
+                  00005298    0000005c     board.o (.text.SysTick_Handler)
+                  000052f4    0000005c     board.o (.text.board_console_write)
+                  00005350    0000005c     board.o (.text.board_light)
+                  000053ac    0000005c     libc.a : s_frexp.c.obj (.text.frexp)
+                  00005408    0000005a     libclang_rt.builtins.a : aeabi_dcmp.S.obj (.text)
+                  00005462    00000058     libc.a : _ltoa.c.obj (.text.__TI_ltoa)
+                  000054ba    00000058            : _printfi.c.obj (.text._pconv_f)
+                  00005512    00000002     --HOLE-- [fill = 0]
+                  00005514    00000056     libclang_rt.builtins.a : aeabi_idivmod.S.obj (.text)
+                  0000556a    00000002     --HOLE-- [fill = 0]
+                  0000556c    00000054     ti_msp_dl_config.o (.text.SYSCFG_DL_ADC12_0_init)
+                  000055c0    00000052     libc.a : _printfi.c.obj (.text._ecpy)
+                  00005612    00000002     --HOLE-- [fill = 0]
+                  00005614    00000050     ti_msp_dl_config.o (.text.SYSCFG_DL_GPIO_init)
+                  00005664    00000050     board.o (.text.board_console_put)
+                  000056b4    0000004c     driverlib.a : dl_unicommuart.o (.text.DL_UART_init)
+                  00005700    0000004c     ti_msp_dl_config.o (.text.SYSCFG_DL_HDC_I2C_init)
+                  0000574c    0000004a     libclang_rt.builtins.a : fixdfsi.S.obj (.text)
+                  00005796    00000002     --HOLE-- [fill = 0]
+                  00005798    00000048     libc.a : snprintf.c.obj (.text.snprintf)
+                  000057e0    00000044            : atoi.c.obj (.text.atoi)
+                  00005824    00000040     driverlib.a : dl_adc12.o (.text.DL_ADC12_setClockConfig)
+                  00005864    00000040     libc.a : vsnprintf.c.obj (.text.vsnprintf)
+                  000058a4    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text)
+                  000058e4    0000003e                            : divmoddi4.c.obj (.text.__divmoddi4)
+                  00005922    00000002     --HOLE-- [fill = 0]
+                  00005924    0000003c     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  00005960    0000003a     sensors.o (.text.optical_ratio)
+                  0000599a    00000002     --HOLE-- [fill = 0]
+                  0000599c    0000003a     libclang_rt.builtins.a : muldsi3.S.obj (.text)
+                  000059d6    00000002     --HOLE-- [fill = 0]
+                  000059d8    00000038     board.o (.text.board_wifi_get)
+                  00005a10    00000034     board.o (.text.board_init)
+                  00005a44    00000032     libc.a : snprintf.c.obj (.text._outs)
+                  00005a76    00000032            : vsnprintf.c.obj (.text._outs)
+                  00005aa8    00000030     ti_msp_dl_config.o (.text.SYSCFG_DL_SYSCTL_init)
+                  00005ad8    00000030     ti_msp_dl_config.o (.text.SYSCFG_DL_SYSTICK_init)
+                  00005b08    00000030     libclang_rt.builtins.a : comparedf2.c.obj (.text.__unorddf2)
+                  00005b38    00000030     libc.a : _printfi.c.obj (.text._fcpy)
+                  00005b68    00000030     main.o (.text.say)
+                  00005b98    0000002c     board.o (.text.board_console_get)
+                  00005bc4    0000002c     board.o (.text.board_delay_ms)
+                  00005bf0    0000002c     libclang_rt.builtins.a : floatsidf.S.obj (.text)
+                  00005c1c    00000028     driverlib.a : dl_unicommi2cc.o (.text.DL_I2CC_setClockConfig)
+                  00005c44    00000028     board.o (.text.HardFault_Handler)
+                  00005c6c    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
+                  00005c94    00000024     ti_msp_dl_config.o (.text.SYSCFG_DL_init)
+                  00005cb8    00000024     libclang_rt.builtins.a : muldi3.S.obj (.text)
+                  00005cdc    00000022     driverlib.a : dl_vref.o (.text.DL_VREF_configReference)
+                  00005cfe    00000022     libc.a : memccpy.c.obj (.text.memccpy)
+                  00005d20    00000022     sensor_graph.o (.text.strlen)
+                  00005d42    00000020     libc.a : memcmp.c.obj (.text.memcmp)
+                  00005d62    00000002     --HOLE-- [fill = 0]
+                  00005d64    0000001e     libclang_rt.builtins.a : ashldi3.S.obj (.text)
+                  00005d82    00000002     --HOLE-- [fill = 0]
+                  00005d84    0000001c     ti_msp_dl_config.o (.text.SYSCFG_DL_VREF_init)
+                  00005da0    0000001c     board.o (.text.board_counters)
+                  00005dbc    0000001a     libclang_rt.builtins.a : aeabi_memset.S.obj (.text)
+                  00005dd6    00000018     libc.a : snprintf.c.obj (.text._outc)
+                  00005dee    00000018            : vsnprintf.c.obj (.text._outc)
+                  00005e06    00000002     --HOLE-- [fill = 0]
+                  00005e08    00000018     sensors.o (.text.adc_millivolts)
+                  00005e20    00000018     sensors.o (.text.sensors_default_config)
+                  00005e38    00000016     libc.a : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
+                  00005e4e    00000014     driverlib.a : dl_unicommuart.o (.text.DL_UART_setClockConfig)
+                  00005e62    00000002     --HOLE-- [fill = 0]
+                  00005e64    00000014     libclang_rt.builtins.a : aeabi_ldivmod.S.obj (.text)
+                  00005e78    00000014                            : aeabi_uldivmod.S.obj (.text)
+                  00005e8c    00000012     libc.a : _printfi.c.obj (.text.strchr)
+                  00005e9e    00000012            : copy_decompress_none.c.obj (.text:decompress:none)
+                  00005eb0    00000010     sensor_graph.o (.text.sensor_graph_active)
+                  00005ec0    00000010     libc.a : wcslen.c.obj (.text.wcslen)
+                  00005ed0    0000000e     board.o (.text.board_delay_us)
+                  00005ede    0000000e     board.o (.text.board_i2c_read)
+                  00005eec    0000000e     libc.a : _printfi.c.obj (.text.strlen)
+                  00005efa    0000000c     board.o (.text.board_i2c_write)
+                  00005f06    00000002     --HOLE-- [fill = 0]
+                  00005f08    0000000c     board.o (.text.board_light_timed_out)
+                  00005f14    0000000c     board.o (.text.board_millis)
+                  00005f20    0000000c     board.o (.text.board_wifi_enabled)
+                  00005f2c    0000000a     driverlib.a : dl_common.o (.text.DL_Common_delayCycles)
+                  00005f36    0000000a     libc.a : _printfi.c.obj (.text.OUTLINED_FUNCTION_0)
+                  00005f40    00000010     libclang_rt.builtins.a : adddf3.S.obj (.tramp.__aeabi_dsub.1)
+                  00005f50    0000000a     libc.a : _printfi.c.obj (.text.OUTLINED_FUNCTION_1)
+                  00005f5a    00000008     libclang_rt.builtins.a : aeabi_ddiv.c.obj (.text.__aeabi_ddiv_fast)
+                  00005f62    00000008                            : aeabi_dmul.c.obj (.text.__aeabi_dmul_fast)
+                  00005f6a    00000002     --HOLE-- [fill = 0]
+                  00005f6c    00000008     libc.a : aeabi_portable.c.obj (.text.__aeabi_errno_addr)
+                  00005f74    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text)
+                  00005f7c    00000006     libc.a : exit.c.obj (.text:abort)
+                  00005f82    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
+                  00005f86    00000004     startup_mspm0g518x_ticlang.o (.text.Reset_Handler)
+                  00005f8a    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
+                  00005f8e    00000004     board.o (.text.board_button_pressed)
+                  00005f92    00000006     --HOLE-- [fill = 0]
+
+.cinit     0    000072b0    00000030     
+                  000072b0    0000000c     (__TI_handler_table)
+                  000072bc    0000000b     (.cinit..data.load) [load image, compression = lzss]
+                  000072c7    00000001     --HOLE-- [fill = 0]
+                  000072c8    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  000072d0    00000010     (__TI_cinit_table)
+
+.rodata    0    00005fa0    00001310     
+                  00005fa0    00000200     main.o (.rodata.str1.16265332423659789559.1)
+                  000061a0    00000129     sensor_graph.o (.rodata.str1.17723119270478493391.1)
+                  000062c9    00000007     main.o (.rodata.str1.10635229749459437609.1)
+                  000062d0    00000101     libc.a : aeabi_ctype.S.obj (.rodata:__aeabi_ctype_table_)
+                  000063d1    00000003     main.o (.rodata.str1.10992214574315303902.1)
+                  000063d4    000000c0     sensor_graph.o (.rodata.labels)
+                  00006494    000000a1     main.o (.rodata.str1.9060162316564048117.1)
+                  00006535    00000003     sensor_graph.o (.rodata.str1.16156573494251008061.1)
+                  00006538    00000058     sensor_graph.o (.rodata.lookup_field.aliases)
+                  00006590    00000052     main.o (.rodata.str1.11022512878759027374.1)
+                  000065e2    00000052     main.o (.rodata.str1.4829115146054326934.1)
+                  00006634    0000004e     main.o (.rodata.str1.6891813955777630061.1)
+                  00006682    0000004d     main.o (.rodata.str1.1499083853040407199.1)
+                  000066cf    0000004d     sensor_graph.o (.rodata.str1.2983437229526711983.1)
+                  0000671c    0000004a     main.o (.rodata.str1.16856034117330037696.1)
+                  00006766    00000048     main.o (.rodata.str1.12180500075719773345.1)
+                  000067ae    00000047     main.o (.rodata.str1.11702106008850790973.1)
+                  000067f5    00000047     main.o (.rodata.str1.13782249893155712474.1)
+                  0000683c    00000046     main.o (.rodata.str1.2123964117280943167.1)
+                  00006882    00000045     main.o (.rodata.str1.18227636981041470289.1)
+                  000068c7    00000044     main.o (.rodata.str1.2255554096259913709.1)
+                  0000690b    00000041     main.o (.rodata.str1.10753028060609409702.1)
+                  0000694c    00000040     main.o (.rodata.str1.39260288392874984.1)
+                  0000698c    00000040     sensor_graph.o (.rodata.str1.7519687186221413732.1)
+                  000069cc    0000003d     main.o (.rodata.str1.288608917962107522.1)
+                  00006a09    0000003b     main.o (.rodata.str1.2846389346932560359.1)
+                  00006a44    00000038     main.o (.rodata.str1.11822182024223342093.1)
+                  00006a7c    00000037     sensor_graph.o (.rodata.str1.13501003873116508187.1)
+                  00006ab3    00000035     main.o (.rodata.str1.8828068777338075035.1)
+                  00006ae8    00000033     main.o (.rodata.str1.8320541211001259012.1)
+                  00006b1b    00000032     sensor_graph.o (.rodata.str1.6231884473458439212.1)
+                  00006b4d    00000031     main.o (.rodata.str1.13510909575694371129.1)
+                  00006b7e    00000031     main.o (.rodata.str1.14712910685067215323.1)
+                  00006baf    00000031     sensors.o (.rodata.str1.9441737506736267206.1)
+                  00006be0    0000002c     sensor_graph.o (.rodata.str1.4590217430821951448.1)
+                  00006c0c    0000002c     main.o (.rodata.str1.7702501944640899365.1)
+                  00006c38    00000029     sensor_graph.o (.rodata.str1.17168698349860137010.1)
+                  00006c61    00000029     main.o (.rodata.str1.403738606202455663.1)
+                  00006c8a    00000026     sensor_graph.o (.rodata.str1.17520003614168040101.1)
+                  00006cb0    00000026     main.o (.rodata.str1.1928638051441818890.1)
+                  00006cd6    00000025     main.o (.rodata.str1.6689794204546696417.1)
+                  00006cfb    00000024     main.o (.rodata.str1.8154729771448623357.1)
+                  00006d1f    00000023     sensors.o (.rodata.str1.7734621667447429863.1)
+                  00006d42    00000022     main.o (.rodata.str1.15159059442110792349.1)
+                  00006d64    00000022     main.o (.rodata.str1.17770841602246103764.1)
+                  00006d86    00000021     sensor_graph.o (.rodata.str1.13893096669265751436.1)
+                  00006da7    00000021     main.o (.rodata.str1.16285091658156303515.1)
+                  00006dc8    00000020     main.o (.rodata.str1.3530083166107438000.1)
+                  00006de8    00000020     sensors.o (.rodata.str1.5169292919097531298.1)
+                  00006e08    00000020     sensors.o (.rodata.str1.9197674978549529208.1)
+                  00006e28    0000001f     main.o (.rodata.str1.16485475968410363649.1)
+                  00006e47    0000001d     sensors.o (.rodata.str1.12991038388897663889.1)
+                  00006e64    0000001c     main.o (.rodata.str1.10720410773482754683.1)
+                  00006e80    0000001b     sensors.o (.rodata.str1.16417926680778757850.1)
+                  00006e9b    0000001a     main.o (.rodata.str1.17045314124001216156.1)
+                  00006eb5    00000019     main.o (.rodata.str1.14466178792657420020.1)
+                  00006ece    00000002     sensor_graph.o (.rodata.str1.5061340684735399625.1)
+                  00006ed0    00000018     ti_msp_dl_config.o (.rodata.UC0_Inst)
+                  00006ee8    00000018     board.o (.rodata.UC1_Inst)
+                  00006f00    00000018     ti_msp_dl_config.o (.rodata.UC1_Inst)
+                  00006f18    00000018     board.o (.rodata.UC3_Inst)
+                  00006f30    00000018     main.o (.rodata.str1.11321157723316767883.1)
+                  00006f48    00000017     main.o (.rodata.str1.16014277350374536893.1)
+                  00006f5f    00000015     main.o (.rodata.str1.7784929982665794503.1)
+                  00006f74    00000014     sensor_graph.o (.rodata.str1.1377972909840173540.1)
+                  00006f88    00000013     main.o (.rodata.str1.12462885530404721960.1)
+                  00006f9b    00000013     main.o (.rodata.str1.14112174005742061988.1)
+                  00006fae    00000012     main.o (.rodata.str1.13959864503700487862.1)
+                  00006fc0    00000012     main.o (.rodata.str1.2597068879322958637.1)
+                  00006fd2    00000012     main.o (.rodata.str1.2763581881760962609.1)
+                  00006fe4    00000011     libc.a : _printfi.c.obj (.rodata.str1.10348868589481759720.1)
+                  00006ff5    00000011            : _printfi.c.obj (.rodata.str1.15363888844622738466.1)
+                  00007006    00000011     main.o (.rodata.str1.16709704744796600189.1)
+                  00007017    00000010     main.o (.rodata.str1.13288086030101331538.1)
+                  00007027    0000000f     main.o (.rodata.str1.10003710380724733530.1)
+                  00007036    0000000f     main.o (.rodata.str1.625103348304617710.1)
+                  00007045    0000000f     sensor_graph.o (.rodata.str1.6601071964977217860.1)
+                  00007054    0000000f     main.o (.rodata.str1.8076846746581808073.1)
+                  00007063    0000000e     sensor_graph.o (.rodata.str1.13110648785586372218.1)
+                  00007071    0000000e     sensor_graph.o (.rodata.str1.17840649026344740822.1)
+                  0000707f    0000000e     sensor_graph.o (.rodata.str1.3050167479815483263.1)
+                  0000708d    0000000e     main.o (.rodata.str1.489408286258209761.1)
+                  0000709b    0000000d     sensor_graph.o (.rodata.str1.2867381804168618786.1)
+                  000070a8    0000000c     sensor_graph.o (.rodata.str1.12214384078069428890.1)
+                  000070b4    0000000c     sensor_graph.o (.rodata.str1.16816175126382474742.1)
+                  000070c0    0000000c     main.o (.rodata.str1.2256192789054937243.1)
+                  000070cc    0000000c     sensor_graph.o (.rodata.str1.4502460096273713233.1)
+                  000070d8    0000000c     main.o (.rodata.str1.5043408953494467246.1)
+                  000070e4    0000000c     sensor_graph.o (.rodata.str1.8601435467414530916.1)
+                  000070f0    0000000b     main.o (.rodata.str1.11870794119293528247.1)
+                  000070fb    0000000b     main.o (.rodata.str1.3292798375424520613.1)
+                  00007106    0000000b     sensor_graph.o (.rodata.str1.6589833876522285917.1)
+                  00007111    0000000b     main.o (.rodata.str1.6976963560179378225.1)
+                  0000711c    0000000b     main.o (.rodata.str1.7996925722583989644.1)
+                  00007127    0000000b     sensor_graph.o (.rodata.str1.844083354818060275.1)
+                  00007132    0000000b     main.o (.rodata.str1.8594060063395485230.1)
+                  0000713d    00000001     sensor_graph.o (.rodata.str1.12410985829265534382.1)
+                  0000713e    0000000a     ti_msp_dl_config.o (.rodata.gCONSOLEConfig)
+                  00007148    0000000a     main.o (.rodata.str1.14032527501195285070.1)
+                  00007152    0000000a     main.o (.rodata.str1.4787932902692149498.1)
+                  0000715c    0000000a     main.o (.rodata.str1.8108965883388295311.1)
+                  00007166    00000009     sensor_graph.o (.rodata.str1.14290283796517734607.1)
+                  0000716f    00000009     main.o (.rodata.str1.16302215771116645891.1)
+                  00007178    00000009     sensor_graph.o (.rodata.str1.2296264856523944134.1)
+                  00007181    00000009     sensor_graph.o (.rodata.str1.5094918577195667550.1)
+                  0000718a    00000009     main.o (.rodata.str1.5353031162939221829.1)
+                  00007193    00000009     main.o (.rodata.str1.8428454045432808059.1)
+                  0000719c    00000009     sensor_graph.o (.rodata.str1.8501051366590485800.1)
+                  000071a5    00000003     sensor_graph.o (.rodata.str1.16443625994096903386.1)
+                  000071a8    00000008     ti_msp_dl_config.o (.rodata.gADC12_0ClockConfig)
+                  000071b0    00000008     ti_msp_dl_config.o (.rodata.gVREFConfig)
+                  000071b8    00000008     main.o (.rodata.str1.10865113624938808685.1)
+                  000071c0    00000008     main.o (.rodata.str1.1311392489248731986.1)
+                  000071c8    00000008     sensor_graph.o (.rodata.str1.1556468935778237163.1)
+                  000071d0    00000008     main.o (.rodata.str1.2624144126699937905.1)
+                  000071d8    00000008     sensor_graph.o (.rodata.str1.5899993175910036641.1)
+                  000071e0    00000008     sensor_graph.o (.rodata.str1.7595903091988829826.1)
+                  000071e8    00000008     sensor_graph.o (.rodata.str1.7999184283524692589.1)
+                  000071f0    00000008     sensor_graph.o (.rodata.str1.8446434410692710939.1)
+                  000071f8    00000008     sensor_graph.o (.rodata.str1.8531127813199701416.1)
+                  00007200    00000007     sensor_graph.o (.rodata.str1.11771848362200608754.1)
+                  00007207    00000007     main.o (.rodata.str1.11777244287787065045.1)
+                  0000720e    00000007     sensor_graph.o (.rodata.str1.12237030407154946093.1)
+                  00007215    00000007     sensor_graph.o (.rodata.str1.14344085255671882479.1)
+                  0000721c    00000007     sensor_graph.o (.rodata.str1.1456452183870448798.1)
+                  00007223    00000007     main.o (.rodata.str1.15996357275703397564.1)
+                  0000722a    00000007     sensor_graph.o (.rodata.str1.16713648004338464870.1)
+                  00007231    00000007     sensor_graph.o (.rodata.str1.2900124123290368106.1)
+                  00007238    00000007     main.o (.rodata.str1.5630281060179367396.1)
+                  0000723f    00000007     main.o (.rodata.str1.9059077390166914652.1)
+                  00007246    00000007     sensor_graph.o (.rodata.str1.9216824594732368622.1)
+                  0000724d    00000006     sensor_graph.o (.rodata.str1.14354416970213822130.1)
+                  00007253    00000006     sensor_graph.o (.rodata.str1.16917520103463741044.1)
+                  00007259    00000006     main.o (.rodata.str1.17100691992556644108.1)
+                  0000725f    00000006     sensor_graph.o (.rodata.str1.6185935689477719720.1)
+                  00007265    00000006     main.o (.rodata.str1.6365796992934770792.1)
+                  0000726b    00000006     sensor_graph.o (.rodata.str1.7975529162584909827.1)
+                  00007271    00000005     main.o (.rodata.str1.14402440632258215044.1)
+                  00007276    00000005     sensor_graph.o (.rodata.str1.4576338939969911108.1)
+                  0000727b    00000005     main.o (.rodata.str1.8096991282711418442.1)
+                  00007280    00000005     sensor_graph.o (.rodata.str1.8983433111965657526.1)
+                  00007285    00000001     main.o (.rodata.str1.709365579099624991.1)
+                  00007286    00000004     ti_msp_dl_config.o (.rodata.gCONSOLEClockConfig)
+                  0000728a    00000004     ti_msp_dl_config.o (.rodata.gHDC_I2CClockConfig)
+                  0000728e    00000004     sensor_graph.o (.rodata.str1.13404910181367706585.1)
+                  00007292    00000004     main.o (.rodata.str1.18092426736022315238.1)
+                  00007296    00000004     main.o (.rodata.str1.3306105329219470413.1)
+                  0000729a    00000004     sensor_graph.o (.rodata.str1.4031843978439783014.1)
+                  0000729e    00000003     main.o (.rodata.str1.16631870348416990953.1)
+                  000072a1    00000003     main.o (.rodata.str1.17376258722486336754.1)
+                  000072a4    00000003     main.o (.rodata.str1.2563708670032483588.1)
+                  000072a7    00000003     sensor_graph.o (.rodata.str1.9182352126371406351.1)
+                  000072aa    00000002     main.o (.rodata.str1.5789451164904352291.1)
+                  000072ac    00000004     --HOLE-- [fill = 0]
+
+.init_array 
+*          0    00000000    00000000     UNINITIALIZED
+
+.binit     0    00000000    00000000     
+
+.bss       0    20200000    000003b6     UNINITIALIZED
+                  20200000    00000104     board.o (.bss.console_rx)
+                  20200104    00000104     board.o (.bss.wifi_rx)
+                  20200208    000000d4     sensor_graph.o (.bss.capture)
+                  202002dc    00000080     main.o (.bss.line)
+                  2020035c    0000001c     board.o (.bss.counters)
+                  20200378    00000014     main.o (.bss.config)
+                  2020038c    00000010     main.o (.bss.hdc)
+                  2020039c    00000004     board.o (.bss.light_started)
+                  202003a0    00000004     main.o (.bss.next_sample)
+                  202003a4    00000004     board.o (.bss.ticks)
+                  202003a8    00000004     main.o (.bss.used)
+                  202003ac    00000002     board.o (.bss.debug_mem0_raw)
+                  202003ae    00000002     board.o (.bss.debug_mem1_raw)
+                  202003b0    00000001     main.o (.bss.bridging)
+                  202003b1    00000001     main.o (.bss.discard_line)
+                  202003b2    00000001     board.o (.bss.light_active)
+                  202003b3    00000001     board.o (.bss.light_cutoff)
+                  202003b4    00000001     main.o (.bss.streaming)
+                  202003b5    00000001     board.o (.bss.wifi_active)
+
+.data      0    202003b8    0000000a     UNINITIALIZED
+                  202003b8    00000004     libc.a : aeabi_portable.c.obj (.data.__aeabi_errno)
+                  202003bc    00000004     main.o (.data.wifi_baud)
+                  202003c0    00000001     main.o (.data.gain_entered)
+                  202003c1    00000001     main.o (.data.zero_entered)
+
+.stack     0    20207f00    00000100     UNINITIALIZED
+                  20207f00    00000004     libc.a : boot_cortex_m.c.obj (.stack)
+                  20207f04    000000fc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20200000    00000000     UNINITIALIZED
+
+__llvm_prf_bits 
+*          0    20200000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                         code    ro data   rw data
+       ------                         ----    -------   -------
+    .\
+       main.o                         4840    2925      181    
+       sensor_graph.o                 3994    1326      212    
+       sensors.o                      2926    204       0      
+       board.o                        2482    48        563    
+       ti_msp_dl_config.o             644     82        0      
+       startup_mspm0g518x_ticlang.o   6       192       0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         14892   4777      956    
+                                                               
+    C:/ti/mspm0_sdk_2_11_00_07/source/ti/driverlib/lib/ticlang/m0p/mspm0g518x/driverlib.a
+       dl_unicommi2cc.o               140     0         0      
+       dl_unicommuart.o               96      0         0      
+       dl_adc12.o                     64      0         0      
+       dl_vref.o                      34      0         0      
+       dl_common.o                    10      0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         344     0         0      
+                                                               
+    C:\ti\ccs2100\ccs\tools\compiler\ti-cgt-armllvm_5.1.1.LTS\lib\armv6m-ti-none-eabi/c/libc.a
+       _printfi.c.obj                 4624    34        0      
+       divdf3_fast.c.obj              732     0         0      
+       muldf3_fast.c.obj              472     0         0      
+       strtol.c.obj                   324     0         0      
+       aeabi_ctype.S.obj              0       257       0      
+       s_scalbn.c.obj                 220     0         0      
+       memcpy16.S.obj                 154     0         0      
+       snprintf.c.obj                 146     0         0      
+       vsnprintf.c.obj                138     0         0      
+       copy_decompress_lzss.c.obj     124     0         0      
+       memset16.S.obj                 98      0         0      
+       s_frexp.c.obj                  92      0         0      
+       _ltoa.c.obj                    88      0         0      
+       atoi.c.obj                     68      0         0      
+       autoinit.c.obj                 60      0         0      
+       boot_cortex_m.c.obj            40      0         0      
+       memccpy.c.obj                  34      0         0      
+       memcmp.c.obj                   32      0         0      
+       copy_zero_init.c.obj           22      0         0      
+       copy_decompress_none.c.obj     18      0         0      
+       wcslen.c.obj                   16      0         0      
+       aeabi_portable.c.obj           8       0         4      
+       exit.c.obj                     6       0         0      
+       pre_init.c.obj                 4       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         7520    291       4      
+                                                               
+    C:\ti\ccs2100\ccs\tools\compiler\ti-cgt-armllvm_5.1.1.LTS\lib\armv6m-ti-none-eabi/c/libsysbm.a
+       hostexit.c.obj                 4       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         4       0         0      
+                                                               
+    C:\ti\ccs2100\ccs\tools\compiler\ti-cgt-armllvm_5.1.1.LTS\lib\armv6m-ti-none-eabi/libclang_rt.builtins.a
+       adddf3.S.obj                   418     0         0      
+       comparedf2.c.obj               268     0         0      
+       udivmoddi4.S.obj               162     0         0      
+       aeabi_dcmp.S.obj               90      0         0      
+       aeabi_idivmod.S.obj            86      0         0      
+       fixdfsi.S.obj                  74      0         0      
+       aeabi_uidivmod.S.obj           64      0         0      
+       divmoddi4.c.obj                62      0         0      
+       muldsi3.S.obj                  58      0         0      
+       floatsidf.S.obj                44      0         0      
+       muldi3.S.obj                   36      0         0      
+       ashldi3.S.obj                  30      0         0      
+       aeabi_memset.S.obj             26      0         0      
+       aeabi_ldivmod.S.obj            20      0         0      
+       aeabi_uldivmod.S.obj           20      0         0      
+       aeabi_ddiv.c.obj               8       0         0      
+       aeabi_dmul.c.obj               8       0         0      
+       aeabi_memcpy.S.obj             8       0         0      
+       aeabi_div0.c.obj               4       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         1486    0         0      
+                                                               
+       Stack:                         0       0         256    
+       Linker Generated:              0       47        0      
+    +--+------------------------------+-------+---------+---------+
+       Grand Total:                   24246   5115      1216   
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 000072d0 records: 2, size/record: 8, table size: 16
+	.data: load addr=000072bc, load size=0000000b bytes, run addr=202003b8, run size=0000000a bytes, compression=lzss
+	.bss: load addr=000072c8, load size=00000008 bytes, run addr=20200000, run size=000003b6 bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 000072b0 records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_decompress_lzss
+	index: 1, handler: __TI_decompress_none
+	index: 2, handler: __TI_zero_init
+
+
+FAR CALL TRAMPOLINES
+
+callee name               trampoline name
+   callee addr  tramp addr   call addr  call info
+--------------  -----------  ---------  ----------------
+__aeabi_dsub              $Tramp$TT$L$PI$$__aeabi_dsub
+   00003f9d     00005f40     00005f3e   libc.a : _printfi.c.obj (.text.OUTLINED_FUNCTION_0)
+
+[1 trampolines]
+[1 trampoline calls]
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                          
+-------   ----                          
+0000412f  ADC0_IRQHandler               
+0000412f  AESADV_IRQHandler             
+00005f82  C$$EXIT                       
+00005825  DL_ADC12_setClockConfig       
+00005f2d  DL_Common_delayCycles         
+00005171  DL_I2CC_fillTXFIFO            
+00005c1d  DL_I2CC_setClockConfig        
+000056b5  DL_UART_init                  
+00005e4f  DL_UART_setClockConfig        
+00005cdd  DL_VREF_configReference       
+0000412f  DMA_IRQHandler                
+0000412f  Default_Handler               
+0000412f  GROUP0_IRQHandler             
+0000412f  GROUP1_IRQHandler             
+00005f83  HOSTexit                      
+00005c45  HardFault_Handler             
+0000412f  I2S0_IRQHandler               
+0000412f  LFSS_IRQHandler               
+0000412f  NMI_Handler                   
+0000412f  NPU_IRQHandler                
+0000412f  PendSV_Handler                
+00005f87  Reset_Handler                 
+0000412f  SVC_Handler                   
+0000556d  SYSCFG_DL_ADC12_0_init        
+00004ded  SYSCFG_DL_CONSOLE_init        
+00005615  SYSCFG_DL_GPIO_init           
+00005701  SYSCFG_DL_HDC_I2C_init        
+00005aa9  SYSCFG_DL_SYSCTL_init         
+00005ad9  SYSCFG_DL_SYSTICK_init        
+00005d85  SYSCFG_DL_VREF_init           
+00005c95  SYSCFG_DL_init                
+00004f69  SYSCFG_DL_initPower           
+00005299  SysTick_Handler               
+0000412f  TIMA0_IRQHandler              
+0000412f  TIMB0_IRQHandler              
+0000412f  TIMG0_IRQHandler              
+0000412f  TIMG6_IRQHandler              
+0000412f  TIMG7_IRQHandler              
+00004fd1  UC0_IRQHandler                
+0000412f  UC1_IRQHandler                
+0000412f  UC2_IRQHandler                
+00005039  UC3_IRQHandler                
+0000412f  USBFS0_IRQHandler             
+20208000  __STACK_END                   
+00000100  __STACK_SIZE                  
+00000000  __TI_ATRegion0_region_sz      
+00000000  __TI_ATRegion0_src_addr       
+00000000  __TI_ATRegion0_trg_addr       
+00000000  __TI_ATRegion1_region_sz      
+00000000  __TI_ATRegion1_src_addr       
+00000000  __TI_ATRegion1_trg_addr       
+00000000  __TI_ATRegion2_region_sz      
+00000000  __TI_ATRegion2_src_addr       
+00000000  __TI_ATRegion2_trg_addr       
+000072d0  __TI_CINIT_Base               
+000072e0  __TI_CINIT_Limit              
+000072e0  __TI_CINIT_Warm               
+000072b0  __TI_Handler_Table_Base       
+000072bc  __TI_Handler_Table_Limit      
+00005925  __TI_auto_init_nobinit_nopinit
+00004e79  __TI_decompress_lzss          
+00005e9f  __TI_decompress_none          
+00005463  __TI_ltoa                     
+ffffffff  __TI_pprof_out_hndl           
+00001da5  __TI_printfi                  
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+00000000  __TI_static_base__            
+00005e39  __TI_zero_init_nomemset       
+00003fa7  __adddf3                      
+000062d0  __aeabi_ctype_table_          
+000062d0  __aeabi_ctype_table_C         
+0000574d  __aeabi_d2iz                  
+00003fa7  __aeabi_dadd                  
+00005409  __aeabi_dcmpeq                
+0000543f  __aeabi_dcmpge                
+00005451  __aeabi_dcmpgt                
+0000542d  __aeabi_dcmple                
+0000541b  __aeabi_dcmplt                
+00005b09  __aeabi_dcmpun                
+00005f5b  __aeabi_ddiv_fast             
+00005f63  __aeabi_dmul_fast             
+00003f9d  __aeabi_dsub                  
+202003b8  __aeabi_errno                 
+00005f6d  __aeabi_errno_addr            
+00005bf1  __aeabi_i2d                   
+00005515  __aeabi_idiv                  
+00004cb3  __aeabi_idiv0                 
+00005515  __aeabi_idivmod               
+00004deb  __aeabi_ldiv0                 
+00005e65  __aeabi_ldivmod               
+00005d65  __aeabi_llsl                  
+00005cb9  __aeabi_lmul                  
+00005dcb  __aeabi_memclr                
+00005dcb  __aeabi_memclr4               
+00005dcb  __aeabi_memclr8               
+00005f75  __aeabi_memcpy                
+00005f75  __aeabi_memcpy4               
+00005f75  __aeabi_memcpy8               
+00005dbd  __aeabi_memset                
+00005dbd  __aeabi_memset4               
+00005dbd  __aeabi_memset8               
+000058a5  __aeabi_uidiv                 
+000058a5  __aeabi_uidivmod              
+00005e79  __aeabi_uldivmod              
+00005d65  __ashldi3                     
+ffffffff  __binit__                     
+000050a1  __cmpdf2                      
+00002f45  __divdf3_fast                 
+000058e5  __divmoddi4                   
+000050a1  __eqdf2                       
+0000574d  __fixdfsi                     
+00005bf1  __floatsidf                   
+00004ef5  __gedf2                       
+00004ef5  __gtdf2                       
+000050a1  __ledf2                       
+000050a1  __ltdf2                       
+UNDEFED   __mpu_init                    
+00003a39  __muldf3_fast                 
+00005cb9  __muldi3                      
+0000599d  __muldsi3                     
+000050a1  __nedf2                       
+20207f00  __stack                       
+20200000  __start___llvm_prf_bits       
+20200000  __start___llvm_prf_cnts       
+20200000  __stop___llvm_prf_bits        
+20200000  __stop___llvm_prf_cnts        
+00003f9d  __subdf3                      
+00004c11  __udivmoddi4                  
+00005b09  __unorddf2                    
+00005c6d  _c_int00_noargs               
+UNDEFED   _system_post_cinit            
+00005f8b  _system_pre_init              
+00005f7d  abort                         
+00004cb5  adc_measure                   
+00005e09  adc_millivolts                
+000057e1  atoi                          
+ffffffff  binit                         
+00004999  board_adc_read                
+00005f8f  board_button_pressed          
+00005b99  board_console_get             
+00005665  board_console_put             
+000052f5  board_console_write           
+00005da1  board_counters                
+00005bc5  board_delay_ms                
+00005ed1  board_delay_us                
+0000516f  board_heartbeat               
+00005edf  board_i2c_read                
+00003de5  board_i2c_recover             
+00005efb  board_i2c_write               
+00005a11  board_init                    
+00005351  board_light                   
+00005f09  board_light_timed_out         
+00005f15  board_millis                  
+00004515  board_wifi_enable             
+00005f21  board_wifi_enabled            
+000059d9  board_wifi_get                
+00005239  board_wifi_put                
+00004b6d  co_convert                    
+000053ad  frexp                         
+000053ad  frexpl                        
+00004131  hdc_measure                   
+00004281  hdc_probe                     
+00000000  interruptVectors              
+00004a91  ldexp                         
+00004a91  ldexpl                        
+000000c1  main                          
+00005cff  memccpy                       
+00005d43  memcmp                        
+00004d51  memcpy                        
+000051d5  memset                        
+00002bdd  optical_measure               
+00005961  optical_ratio                 
+00004a91  scalbn                        
+00004a91  scalbnl                       
+00005eb1  sensor_graph_active           
+00003221  sensor_graph_command          
+00001181  sensor_graph_poll             
+00005e21  sensors_default_config        
+00002821  sensors_sample                
+00005799  snprintf                      
+000043d1  strtol                        
+00005865  vsnprintf                     
+00005ec1  wcslen                        
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                          
+-------   ----                          
+00000000  __TI_ATRegion0_region_sz      
+00000000  __TI_ATRegion0_src_addr       
+00000000  __TI_ATRegion0_trg_addr       
+00000000  __TI_ATRegion1_region_sz      
+00000000  __TI_ATRegion1_src_addr       
+00000000  __TI_ATRegion1_trg_addr       
+00000000  __TI_ATRegion2_region_sz      
+00000000  __TI_ATRegion2_src_addr       
+00000000  __TI_ATRegion2_trg_addr       
+00000000  __TI_static_base__            
+00000000  interruptVectors              
+000000c1  main                          
+00000100  __STACK_SIZE                  
+00001181  sensor_graph_poll             
+00001da5  __TI_printfi                  
+00002821  sensors_sample                
+00002bdd  optical_measure               
+00002f45  __divdf3_fast                 
+00003221  sensor_graph_command          
+00003a39  __muldf3_fast                 
+00003de5  board_i2c_recover             
+00003f9d  __aeabi_dsub                  
+00003f9d  __subdf3                      
+00003fa7  __adddf3                      
+00003fa7  __aeabi_dadd                  
+0000412f  ADC0_IRQHandler               
+0000412f  AESADV_IRQHandler             
+0000412f  DMA_IRQHandler                
+0000412f  Default_Handler               
+0000412f  GROUP0_IRQHandler             
+0000412f  GROUP1_IRQHandler             
+0000412f  I2S0_IRQHandler               
+0000412f  LFSS_IRQHandler               
+0000412f  NMI_Handler                   
+0000412f  NPU_IRQHandler                
+0000412f  PendSV_Handler                
+0000412f  SVC_Handler                   
+0000412f  TIMA0_IRQHandler              
+0000412f  TIMB0_IRQHandler              
+0000412f  TIMG0_IRQHandler              
+0000412f  TIMG6_IRQHandler              
+0000412f  TIMG7_IRQHandler              
+0000412f  UC1_IRQHandler                
+0000412f  UC2_IRQHandler                
+0000412f  USBFS0_IRQHandler             
+00004131  hdc_measure                   
+00004281  hdc_probe                     
+000043d1  strtol                        
+00004515  board_wifi_enable             
+00004999  board_adc_read                
+00004a91  ldexp                         
+00004a91  ldexpl                        
+00004a91  scalbn                        
+00004a91  scalbnl                       
+00004b6d  co_convert                    
+00004c11  __udivmoddi4                  
+00004cb3  __aeabi_idiv0                 
+00004cb5  adc_measure                   
+00004d51  memcpy                        
+00004deb  __aeabi_ldiv0                 
+00004ded  SYSCFG_DL_CONSOLE_init        
+00004e79  __TI_decompress_lzss          
+00004ef5  __gedf2                       
+00004ef5  __gtdf2                       
+00004f69  SYSCFG_DL_initPower           
+00004fd1  UC0_IRQHandler                
+00005039  UC3_IRQHandler                
+000050a1  __cmpdf2                      
+000050a1  __eqdf2                       
+000050a1  __ledf2                       
+000050a1  __ltdf2                       
+000050a1  __nedf2                       
+0000516f  board_heartbeat               
+00005171  DL_I2CC_fillTXFIFO            
+000051d5  memset                        
+00005239  board_wifi_put                
+00005299  SysTick_Handler               
+000052f5  board_console_write           
+00005351  board_light                   
+000053ad  frexp                         
+000053ad  frexpl                        
+00005409  __aeabi_dcmpeq                
+0000541b  __aeabi_dcmplt                
+0000542d  __aeabi_dcmple                
+0000543f  __aeabi_dcmpge                
+00005451  __aeabi_dcmpgt                
+00005463  __TI_ltoa                     
+00005515  __aeabi_idiv                  
+00005515  __aeabi_idivmod               
+0000556d  SYSCFG_DL_ADC12_0_init        
+00005615  SYSCFG_DL_GPIO_init           
+00005665  board_console_put             
+000056b5  DL_UART_init                  
+00005701  SYSCFG_DL_HDC_I2C_init        
+0000574d  __aeabi_d2iz                  
+0000574d  __fixdfsi                     
+00005799  snprintf                      
+000057e1  atoi                          
+00005825  DL_ADC12_setClockConfig       
+00005865  vsnprintf                     
+000058a5  __aeabi_uidiv                 
+000058a5  __aeabi_uidivmod              
+000058e5  __divmoddi4                   
+00005925  __TI_auto_init_nobinit_nopinit
+00005961  optical_ratio                 
+0000599d  __muldsi3                     
+000059d9  board_wifi_get                
+00005a11  board_init                    
+00005aa9  SYSCFG_DL_SYSCTL_init         
+00005ad9  SYSCFG_DL_SYSTICK_init        
+00005b09  __aeabi_dcmpun                
+00005b09  __unorddf2                    
+00005b99  board_console_get             
+00005bc5  board_delay_ms                
+00005bf1  __aeabi_i2d                   
+00005bf1  __floatsidf                   
+00005c1d  DL_I2CC_setClockConfig        
+00005c45  HardFault_Handler             
+00005c6d  _c_int00_noargs               
+00005c95  SYSCFG_DL_init                
+00005cb9  __aeabi_lmul                  
+00005cb9  __muldi3                      
+00005cdd  DL_VREF_configReference       
+00005cff  memccpy                       
+00005d43  memcmp                        
+00005d65  __aeabi_llsl                  
+00005d65  __ashldi3                     
+00005d85  SYSCFG_DL_VREF_init           
+00005da1  board_counters                
+00005dbd  __aeabi_memset                
+00005dbd  __aeabi_memset4               
+00005dbd  __aeabi_memset8               
+00005dcb  __aeabi_memclr                
+00005dcb  __aeabi_memclr4               
+00005dcb  __aeabi_memclr8               
+00005e09  adc_millivolts                
+00005e21  sensors_default_config        
+00005e39  __TI_zero_init_nomemset       
+00005e4f  DL_UART_setClockConfig        
+00005e65  __aeabi_ldivmod               
+00005e79  __aeabi_uldivmod              
+00005e9f  __TI_decompress_none          
+00005eb1  sensor_graph_active           
+00005ec1  wcslen                        
+00005ed1  board_delay_us                
+00005edf  board_i2c_read                
+00005efb  board_i2c_write               
+00005f09  board_light_timed_out         
+00005f15  board_millis                  
+00005f21  board_wifi_enabled            
+00005f2d  DL_Common_delayCycles         
+00005f5b  __aeabi_ddiv_fast             
+00005f63  __aeabi_dmul_fast             
+00005f6d  __aeabi_errno_addr            
+00005f75  __aeabi_memcpy                
+00005f75  __aeabi_memcpy4               
+00005f75  __aeabi_memcpy8               
+00005f7d  abort                         
+00005f82  C$$EXIT                       
+00005f83  HOSTexit                      
+00005f87  Reset_Handler                 
+00005f8b  _system_pre_init              
+00005f8f  board_button_pressed          
+000062d0  __aeabi_ctype_table_          
+000062d0  __aeabi_ctype_table_C         
+000072b0  __TI_Handler_Table_Base       
+000072bc  __TI_Handler_Table_Limit      
+000072d0  __TI_CINIT_Base               
+000072e0  __TI_CINIT_Limit              
+000072e0  __TI_CINIT_Warm               
+20200000  __start___llvm_prf_bits       
+20200000  __start___llvm_prf_cnts       
+20200000  __stop___llvm_prf_bits        
+20200000  __stop___llvm_prf_cnts        
+202003b8  __aeabi_errno                 
+20207f00  __stack                       
+20208000  __STACK_END                   
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+ffffffff  __binit__                     
+ffffffff  binit                         
+UNDEFED   __mpu_init                    
+UNDEFED   _system_post_cinit            
+
+[184 symbols]

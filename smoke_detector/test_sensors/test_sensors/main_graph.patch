@@ -1,0 +1,41 @@
+--- a/main.c
++++ b/main.c
+@@ -5,6 +5,7 @@
+ #include "board.h"
+ #include "sensors.h"
+ #include "settings.h"
++#include "sensor_graph.h"
+ #include <stdio.h>
+ #include <stdarg.h>
+ #include <stdlib.h>
+@@ -107,6 +108,7 @@
+     board_console_write(
+         "# Commands (Enter after each; CR, LF, or CRLF):\r\n"
+         "# help | status | sample | stream on | stream off | period 100..60000\r\n"
++        "# graph <reading> | graph help | graph cancel (10-second plot)\r\n"
+         "# hdc | co | opt on | opt off | pulse ir | pulse blue | i2c recover\r\n"
+         "# vdda 1800..3600 | cozero <mV> | cogain <signed_uV_per_ppm> | cal off\r\n"
+         "# wifi on | wifi off | wifi baud 115200|1000000\r\n"
+@@ -214,6 +216,12 @@
+ static void command(char *cmd)
+ {
+     long value;
++    if (sensor_graph_command(cmd, &config)) return;
++    /* Leave calibration, optical settings, and bridge mode fixed mid-capture. */
++    if (sensor_graph_active() && strcmp(cmd, "status") != 0 && strcmp(cmd, "help") != 0) {
++        board_console_write("# Graph in progress. Type graph cancel before running this command.\r\n");
++        return;
++    }
+     if (!strcmp(cmd, "help")) help();
+     else if (!strcmp(cmd, "status")) status();
+     else if (!strcmp(cmd, "sample")) { header(); sample(); }
+@@ -335,7 +343,8 @@
+         }
+         if (bridging) {
+             for (unsigned n = 0; n < 64u && board_wifi_get(&c); ++n) (void)board_console_put(c);
+-        } else {
++        } else if (!sensor_graph_poll(&hdc, &config)) {
++            /* While plotting, defer ordinary samples so CSV and graph stay separate. */
+             bool pressed = board_button_pressed();
+             if (pressed != button_raw) { button_raw = pressed; button_changed = now; }
+             if (button_stable != button_raw && (uint32_t)(now - button_changed) >= 30u) {

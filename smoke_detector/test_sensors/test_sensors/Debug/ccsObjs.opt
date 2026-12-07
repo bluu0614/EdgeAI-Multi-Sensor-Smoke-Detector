@@ -1,0 +1,9 @@
+"./board.o"
+"./main.o"
+"./sensor_graph.o"
+"./sensors.o"
+"./ti_msp_dl_config.o"
+"./startup_mspm0g518x_ticlang.o"
+-l"./device_linker.cmd"
+-ldevice.cmd.genlibs
+-llibc.a
